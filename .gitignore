@@ -51,6 +51,7 @@ pnpm-debug.log*
 coverage/
 .nyc_output/
 .pytest_cache/
+.ds-shots/
 
 # Misc
 *.bak
