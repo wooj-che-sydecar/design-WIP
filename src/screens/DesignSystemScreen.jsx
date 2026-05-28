@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Button, Tabs } from '../components/index.jsx';
 import { DocCanvas, DocControls } from '../docs/DocKit.jsx';
+import AuditBoard from './AuditScreen.jsx';
 import ComponentsBoard from './ComponentsScreen.jsx';
 import FoundationsBoard from './FoundationsScreen.jsx';
 
@@ -12,6 +13,10 @@ const META = {
   Components: {
     title: 'Components',
     subtitle: 'Everything assembled from the foundations. Each specimen shows the variants and states you can use today.',
+  },
+  Audit: {
+    title: 'Audit',
+    subtitle: 'Where the current product stands today, and how each piece maps onto this system.',
   },
 };
 
@@ -51,13 +56,15 @@ export default function DesignSystemScreen({ theme, setTheme, onNavigate, initia
       }
       tabs={
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <Tabs items={['Foundations', 'Components']} value={page} onChange={setPage} />
+          <Tabs items={['Foundations', 'Components', 'Audit']} value={page} onChange={setPage} />
           <div style={{ flex: 1 }} />
           <Button variant="ghost" size="sm" onClick={() => onNavigate && onNavigate('Dashboard')}>← Back to app</Button>
         </div>
       }
     >
-      {page === 'Foundations' ? <FoundationsBoard /> : <ComponentsBoard />}
+      {page === 'Foundations' && <FoundationsBoard />}
+      {page === 'Components' && <ComponentsBoard />}
+      {page === 'Audit' && <AuditBoard />}
     </DocCanvas>
   );
 }

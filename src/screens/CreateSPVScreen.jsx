@@ -134,7 +134,7 @@ export default function CreateSPVScreen({ onNavigate }) {
           <div style={{ display: 'flex', gap: 12, marginTop: 40 }}>
             <Button variant="secondary" onClick={() => onNavigate && onNavigate('Dashboard')}>Cancel</Button>
             <div style={{ flex: 1 }} />
-            <Button variant="accent" size="lg" iconRight="arrowR">Create</Button>
+            <Button variant="accent" size="lg" iconRight="arrowR" onClick={() => onNavigate && onNavigate('Fees')}>Create</Button>
           </div>
 
           <div className="t-caption fg-muted" style={{ marginTop: 24, maxWidth: 560 }}>

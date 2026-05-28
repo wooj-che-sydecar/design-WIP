@@ -25,6 +25,8 @@ const COMBOS = [
   ['Components', 'Light', 'Editorial', 'Rounded'],
   ['Foundations', 'Light', 'Balanced', 'Default'],
   ['Foundations', 'Dark', 'Balanced', 'Default'],
+  ['Audit', 'Light', 'Balanced', 'Default'],
+  ['Audit', 'Dark', 'Balanced', 'Default'],
 ];
 
 async function waitForServer(url, timeout = 30000) {

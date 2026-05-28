@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import EmptyStateScreen from './screens/EmptyStateScreen.jsx';
 import InvestorListScreen from './screens/InvestorListScreen.jsx';
 import CreateSPVScreen from './screens/CreateSPVScreen.jsx';
+import FeesScreen from './screens/FeesScreen.jsx';
 import InvestorProfileScreen from './screens/InvestorProfileScreen.jsx';
 import DesignSystemScreen from './screens/DesignSystemScreen.jsx';
 
@@ -26,13 +27,15 @@ export default function App() {
     if (!p) return;
     const key = p.toLowerCase();
     const map = {
-      dashboard: 'Dashboard', lead: 'Lead', createspv: 'CreateSPV', investorprofile: 'InvestorProfile',
+      dashboard: 'Dashboard', lead: 'Lead', createspv: 'CreateSPV', fees: 'Fees', investorprofile: 'InvestorProfile',
       ds: 'DesignSystem', designsystem: 'DesignSystem', components: 'DesignSystem', foundations: 'DesignSystem',
+      audit: 'DesignSystem',
     };
     const dest = map[key];
     if (!dest) return;
     if (key === 'foundations') setDsPage('Foundations');
     if (key === 'components') setDsPage('Components');
+    if (key === 'audit') setDsPage('Audit');
     setScreen(dest);
   }, []);
 
@@ -48,6 +51,16 @@ export default function App() {
           position: 'fixed', top: 12, right: 16, zIndex: 100,
           display: 'flex', gap: 6,
         }}>
+          <button
+            onClick={() => { setDsPage('Audit'); setScreen('DesignSystem'); }}
+            style={{
+              background: 'var(--bg-surface)', border: '1px solid var(--border-default)',
+              borderRadius: 'var(--radius-md)', padding: '5px 10px',
+              font: '500 11px/1 var(--font-body)', color: 'var(--fg-muted)',
+              cursor: 'pointer', fontSize: 11,
+            }}>
+            ◷ Audit
+          </button>
           <button
             onClick={() => setScreen('DesignSystem')}
             style={{
@@ -75,6 +88,7 @@ export default function App() {
         {screen === 'Dashboard' && <EmptyStateScreen onNavigate={navigate} />}
         {screen === 'Lead' && <InvestorListScreen onNavigate={navigate} />}
         {screen === 'CreateSPV' && <CreateSPVScreen onNavigate={navigate} />}
+        {screen === 'Fees' && <FeesScreen onNavigate={navigate} />}
         {screen === 'InvestorProfile' && <InvestorProfileScreen onNavigate={navigate} />}
         {screen === 'DesignSystem' && (
           <DesignSystemScreen theme={theme} setTheme={setTheme} onNavigate={navigate} initialPage={dsPage} />

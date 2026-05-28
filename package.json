@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "smoke:ds": "node scripts/ds-smoke.mjs"
+    "smoke:ds": "node scripts/ds-smoke.mjs",
+    "tokens:figma": "node scripts/tokens-to-figma.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

@@ -98,8 +98,8 @@ export function SegmentedOption({ checked, onClick, children }) {
         display: 'flex', alignItems: 'center', gap: 10,
         padding: '12px 16px',
         background: 'var(--field-bg)',
-        border: `1px solid ${checked ? 'var(--brand-primary)' : 'var(--border-default)'}`,
-        boxShadow: checked ? '0 0 0 1px var(--brand-primary)' : 'none',
+        border: `1px solid ${checked ? 'var(--border-focus)' : 'var(--border-default)'}`,
+        boxShadow: checked ? '0 0 0 1px var(--border-focus)' : 'none',
         borderRadius: 'var(--radius-md)',
         color: 'var(--fg-default)',
         font: 'var(--t-body)/1 var(--font-body)',
@@ -110,7 +110,7 @@ export function SegmentedOption({ checked, onClick, children }) {
       <span style={{
         width: 18, height: 18, borderRadius: 999,
         border: '1.5px solid var(--field-border)',
-        boxShadow: checked ? 'inset 0 0 0 5px var(--brand-primary)' : 'none',
+        boxShadow: checked ? 'inset 0 0 0 5px var(--border-focus)' : 'none',
         flex: '0 0 18px',
       }} />
       {children}
