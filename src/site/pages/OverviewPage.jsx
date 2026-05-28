@@ -85,8 +85,8 @@ export default function OverviewPage({ navigate, isMobile }) {
               color: '#fff', borderColor: 'rgba(255,255,255,0.2)', border: '1px solid rgba(255,255,255,0.2)',
               width: isMobile ? '100%' : undefined, justifyContent: 'center',
             }}
-            onClick={() => navigate('/showcase/spv')}>
-            Open the SPV showcase →
+            onClick={() => navigate('/showcase/dashboard')}>
+            Open the showcase →
           </button>
         </div>
       </section>
@@ -116,7 +116,7 @@ export default function OverviewPage({ navigate, isMobile }) {
             </p>
           </div>
           <Button variant="primary" iconRight="arrowR"
-            onClick={() => navigate('/showcase/spv')}
+            onClick={() => navigate('/showcase/dashboard')}
             style={isMobile ? { width: '100%', justifyContent: 'center' } : undefined}>
             Open the showcase
           </Button>

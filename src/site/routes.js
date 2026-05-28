@@ -28,12 +28,15 @@ import FigmaPage     from './pages/resources/FigmaPage.jsx';
 import ChangelogPage from './pages/resources/ChangelogPage.jsx';
 
 import ShowcaseFrame from '../showcase/ShowcaseFrame.jsx';
+import { SHOWCASES } from '../showcase/registry.js';
 
 /* ──────────────────────────────────────────────────────────────────────────
    Site IA — the single source of truth for the left rail and the URL space.
    `path` is the hash route. `page` is the component to render. `showcase`
-   marks a route whose subroute (e.g. /showcase/spv/fees) feeds back into the
-   page as `subroute`, and that suppresses the site chrome.
+   marks a route whose subroute (e.g. /showcase/fees/dense-table) feeds back
+   into the page as `subroute`, and that suppresses the site chrome. Showcase
+   rows are generated from `src/showcase/registry.js` so the rail, the URL
+   space, and the frame can't drift.
    ────────────────────────────────────────────────────────────────────────── */
 
 export const ROUTES = [
@@ -88,10 +91,14 @@ export const ROUTES = [
   },
   {
     group: 'Showcase',
-    items: [
-      { path: '/showcase/spv', title: 'Sydecar SPV', page: ShowcaseFrame, showcase: true,
-        subtitle: 'The product where this system ships — the reference implementation.' },
-    ],
+    items: SHOWCASES.map(s => ({
+      path: `/showcase/${s.slug}`,
+      title: s.title,
+      page: ShowcaseFrame,
+      showcase: true,
+      showcaseSlug: s.slug,
+      subtitle: s.subtitle,
+    })),
   },
 ];
 
@@ -99,10 +106,15 @@ export const ROUTES = [
 export const FLAT_ROUTES = ROUTES.flatMap(g => g.items);
 
 export function findRoute(path) {
-  // Showcase routes use /showcase/spv as the base and capture a subroute.
-  const showcase = FLAT_ROUTES.find(r => r.showcase && path.startsWith(r.path));
+  // Showcase routes are /showcase/<thing>, with an optional /<iteration>
+  // subroute fed back into the page. Match the base exactly or with a `/`
+  // boundary so distinct slugs (e.g. investor-list vs. investor-profile)
+  // never collide via startsWith.
+  const showcase = FLAT_ROUTES.find(r => r.showcase && (
+    path === r.path || path.startsWith(`${r.path}/`)
+  ));
   if (showcase) {
-    const subroute = path.slice(showcase.path.length).replace(/^\//, '') || 'dashboard';
+    const subroute = path.slice(showcase.path.length).replace(/^\//, '') || null;
     return { route: showcase, subroute };
   }
   return { route: FLAT_ROUTES.find(r => r.path === path) || FLAT_ROUTES[0], subroute: null };
@@ -110,11 +122,11 @@ export function findRoute(path) {
 
 /* Backward-compat: legacy ?screen= deep links map to the new hash routes. */
 export const LEGACY_SCREEN_MAP = {
-  dashboard:        '/showcase/spv/dashboard',
-  lead:             '/showcase/spv/lead',
-  createspv:        '/showcase/spv/create',
-  fees:             '/showcase/spv/fees',
-  investorprofile:  '/showcase/spv/investor',
+  dashboard:        '/showcase/dashboard',
+  lead:             '/showcase/investor-list',
+  createspv:        '/showcase/create-spv',
+  fees:             '/showcase/fees',
+  investorprofile:  '/showcase/investor-profile',
   ds:               '/',
   designsystem:     '/',
   components:       '/components/button',

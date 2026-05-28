@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Avatar, Badge, Button, Card, Icon, Tabs } from '../components/index.jsx';
-import { Sidebar, SegmentedOption } from '../components/Shell.jsx';
+import { Avatar, Badge, Button, Card, Icon, Tabs } from '../../components/index.jsx';
+import { Sidebar, SegmentedOption } from '../../components/Shell.jsx';
 
 const SYDECAR_FEE = 12_500;
 const BLUE_SKY = 2_000;

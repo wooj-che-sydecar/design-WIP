@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button, Card, Checkbox, Field, Input, RadioCard } from '../components/index.jsx';
-import { Sidebar, Section, SegmentedOption, Topbar } from '../components/Shell.jsx';
+import { Button, Card, Checkbox, Field, Input, RadioCard } from '../../components/index.jsx';
+import { Sidebar, Section, SegmentedOption, Topbar } from '../../components/Shell.jsx';
 
 export default function CreateSPVScreen({ onNavigate, isMobile, mobileNavOpen, onToggleMobileNav, onCloseMobileNav }) {
   const [profileConfirmed, setProfileConfirmed] = useState(true);

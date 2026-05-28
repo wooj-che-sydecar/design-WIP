@@ -1,6 +1,6 @@
-import { Avatar, Badge, Button, Card, Checkbox, Tabs } from '../components/index.jsx';
-import Icon from '../components/Icon.jsx';
-import { Sidebar, Topbar } from '../components/Shell.jsx';
+import { Avatar, Badge, Button, Card, Checkbox, Tabs } from '../../components/index.jsx';
+import Icon from '../../components/Icon.jsx';
+import { Sidebar, Topbar } from '../../components/Shell.jsx';
 
 const rows = [
   ['Baker France', 'bakerfrance@gmail.com', 'Baker France', 'positive', 'Fully Funded', 100000, 100000, 100000],

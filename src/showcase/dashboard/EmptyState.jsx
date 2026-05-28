@@ -1,6 +1,6 @@
-import { Avatar, Badge, Button, Card } from '../components/index.jsx';
-import Icon from '../components/Icon.jsx';
-import { Sidebar, Topbar } from '../components/Shell.jsx';
+import { Avatar, Badge, Button, Card } from '../../components/index.jsx';
+import Icon from '../../components/Icon.jsx';
+import { Sidebar, Topbar } from '../../components/Shell.jsx';
 
 export default function EmptyStateScreen({ onNavigate, isMobile, mobileNavOpen, onToggleMobileNav, onCloseMobileNav }) {
   return (

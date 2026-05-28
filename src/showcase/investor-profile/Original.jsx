@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Button, Card, Checkbox, Input, Select } from '../components/index.jsx';
-import Icon from '../components/Icon.jsx';
-import { Section, SegmentedOption, Sidebar, Topbar } from '../components/Shell.jsx';
-import { useIsMobile } from '../site/useIsMobile.js';
+import { Button, Card, Checkbox, Input, Select } from '../../components/index.jsx';
+import Icon from '../../components/Icon.jsx';
+import { Section, SegmentedOption, Sidebar, Topbar } from '../../components/Shell.jsx';
+import { useIsMobile } from '../../site/useIsMobile.js';
 
 const COUNTRIES = ['United States of America', 'Canada', 'United Kingdom', 'France', 'Germany'];
 const US_STATES = ['California', 'New York', 'Texas', 'Florida', 'Washington', 'Massachusetts'];

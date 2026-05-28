@@ -1,48 +1,40 @@
 import { useEffect, useState } from 'react';
-import EmptyStateScreen from './EmptyStateScreen.jsx';
-import InvestorListScreen from './InvestorListScreen.jsx';
-import CreateSPVScreen from './CreateSPVScreen.jsx';
-import FeesScreen from './FeesScreen.jsx';
-import InvestorProfileScreen from './InvestorProfileScreen.jsx';
+import { SHOWCASES, findShowcase, findIteration } from './registry.js';
 import { useIsMobile } from '../site/useIsMobile.js';
 
 /* ──────────────────────────────────────────────────────────────────────────
-   ShowcaseFrame — the SPV product as the design system's reference
-   implementation. The product keeps its own chrome (sidebar + topbar live
-   inside each screen); this frame only adds a "← Design system" exit affordance
-   and routes between SPV screens via the hash router.
+   ShowcaseFrame — renders one thing in the app. The rail surfaces things;
+   this frame surfaces the active iteration of the selected thing.
+   The in-product Sidebar lets you cross-jump to another thing by mapping
+   its labels back to showcase slugs. The pill bar only appears when the
+   active showcase has more than one iteration.
    ────────────────────────────────────────────────────────────────────────── */
 
-const SCREEN_BY_SLUG = {
-  dashboard: EmptyStateScreen,
-  lead: InvestorListScreen,
-  create: CreateSPVScreen,
-  fees: FeesScreen,
-  investor: InvestorProfileScreen,
-};
-
-// Sidebar nav labels map to the slugs above so existing screens' onNavigate
-// calls (Dashboard / Lead / Profiles and Teams / CreateSPV / Fees) keep working.
+// The product's in-screen Sidebar emits labels like "Dashboard", "Lead",
+// "Profiles and Teams". Map them to the showcase slugs so clicking around the
+// product's own nav jumps to the corresponding thing.
 const NAV_LABEL_TO_SLUG = {
-  Dashboard: 'dashboard',
-  Lead: 'lead',
-  'Profiles and Teams': 'investor',
-  InvestorProfile: 'investor',
-  CreateSPV: 'create',
-  Fees: 'fees',
+  Dashboard:            'dashboard',
+  Lead:                 'investor-list',
+  'Profiles and Teams': 'investor-profile',
+  InvestorProfile:      'investor-profile',
+  CreateSPV:            'create-spv',
+  Fees:                 'fees',
 };
 
-export default function ShowcaseFrame({ subroute = 'dashboard', navigate }) {
-  const slug = (subroute || 'dashboard').toLowerCase();
-  const Screen = SCREEN_BY_SLUG[slug] || EmptyStateScreen;
+export default function ShowcaseFrame({ showcaseSlug, subroute, navigate }) {
+  const showcase = findShowcase(showcaseSlug) || SHOWCASES[0];
+  const iteration = findIteration(showcase, subroute);
+  const Screen = iteration.component;
+
   const isMobile = useIsMobile();
   const [navOpen, setNavOpen] = useState(false);
 
-  // Close the product drawer whenever the route changes.
-  useEffect(() => { setNavOpen(false); }, [slug]);
+  // Close the in-product drawer whenever route changes.
+  useEffect(() => { setNavOpen(false); }, [showcase.slug, iteration.slug]);
 
-  // Density / radius are docs-only — clear while the showcase is mounted so the
-  // product looks like itself, restore on unmount.
+  // Docs-only density/radius are cleared while a showcase is mounted so the
+  // product looks like itself; restore on unmount.
   useEffect(() => {
     const root = document.documentElement;
     const ts = root.getAttribute('data-typescale');
@@ -57,11 +49,50 @@ export default function ShowcaseFrame({ subroute = 'dashboard', navigate }) {
 
   const onNavigate = (dest) => {
     const next = NAV_LABEL_TO_SLUG[dest] || dest;
-    if (SCREEN_BY_SLUG[next]) navigate(`/showcase/spv/${next}`);
+    if (findShowcase(next)) navigate(`/showcase/${next}`);
   };
+
+  const showIterationBar = showcase.iterations.length > 1;
 
   return (
     <div style={{ position: 'relative', height: '100%' }}>
+      {showIterationBar ? (
+        <div style={{
+          position: 'fixed',
+          top: isMobile ? 8 : 12,
+          left: isMobile ? 8 : 16,
+          zIndex: 100,
+          display: 'flex',
+          gap: 4,
+          padding: 3,
+          background: 'var(--bg-surface)',
+          border: '1px solid var(--border-default)',
+          borderRadius: 'var(--radius-md)',
+          boxShadow: 'var(--elev-1)',
+        }}>
+          {showcase.iterations.map(it => {
+            const active = it.slug === iteration.slug;
+            return (
+              <button
+                key={it.slug}
+                onClick={() => navigate(`/showcase/${showcase.slug}/${it.slug}`)}
+                style={{
+                  background: active ? 'var(--bg-canvas)' : 'transparent',
+                  border: 'none',
+                  borderRadius: 'var(--radius-sm)',
+                  padding: isMobile ? '4px 8px' : '5px 10px',
+                  font: `500 ${isMobile ? 10 : 11}px/1 var(--font-body)`,
+                  color: active ? 'var(--fg-default)' : 'var(--fg-muted)',
+                  cursor: 'pointer',
+                }}
+                title={it.label}>
+                {it.label}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
       <button
         onClick={() => navigate('/')}
         style={{
@@ -79,6 +110,7 @@ export default function ShowcaseFrame({ subroute = 'dashboard', navigate }) {
         title="Back to the design system">
         ← Design system
       </button>
+
       <Screen
         onNavigate={onNavigate}
         isMobile={isMobile}

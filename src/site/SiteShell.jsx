@@ -80,7 +80,7 @@ export default function SiteShell() {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
         <div style={{ flex: 1, overflow: 'hidden' }}>
-          <Page subroute={subroute} navigate={navigate} />
+          <Page showcaseSlug={route.showcaseSlug} subroute={subroute} navigate={navigate} />
         </div>
       </div>
     );

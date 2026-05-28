@@ -60,9 +60,10 @@ try {
 
   // Walk every route, assert it mounted. Doc routes set data-ds-frame; the
   // showcase mounts the product sidebar, so check for one of its nav items.
+  // Showcase rows are themselves a "thing" — navigate to the base path and
+  // the frame picks the default iteration.
   for (const route of FLAT_ROUTES) {
-    const target = route.showcase ? `${route.path}/dashboard` : route.path;
-    await page.evaluate(p => { window.location.hash = p; }, target);
+    await page.evaluate(p => { window.location.hash = p; }, route.path);
     await page.waitForTimeout(180);
 
     try {
@@ -83,14 +84,12 @@ try {
     fails.forEach(f => console.log('   ✗ ' + f));
   }
 
-  // Screenshot every doc route in light + dark. Showcase is screenshot once
-  // (per subroute) because density/radius don't apply to it.
+  // Screenshot every route in light + dark. Each showcase row is one thing,
+  // so one shot per row (density/radius don't apply inside the showcase).
   const themes = ['light', 'dark'];
   let shots = 0;
   for (const route of FLAT_ROUTES) {
-    const targets = route.showcase
-      ? ['/dashboard', '/lead', '/create', '/fees', '/investor'].map(s => route.path + s)
-      : [route.path];
+    const targets = [route.path];
     for (const target of targets) {
       for (const theme of themes) {
         await page.evaluate(t => {
