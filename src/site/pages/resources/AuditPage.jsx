@@ -1,8 +1,8 @@
-import { Badge } from '../components/index.jsx';
-import { DocSection, Specimen, Swatch, Token } from '../docs/DocKit.jsx';
+import { Badge } from '../../../components/index.jsx';
+import { DocSection, Specimen, Swatch, Token } from '../../../docs/DocKit.jsx';
 
 /* ──────────────────────────────────────────────────────────────────────────
-   AuditScreen — the migration story: where the current product stands today
+   AuditPage — the migration story: where the current product stands today
    (per the design-token audit) and how each piece maps onto this system.
    Everything is data-driven — update the arrays below as the migration doc
    lands; the board re-renders from them.
@@ -224,7 +224,7 @@ function MappingTable({ rows }) {
 }
 
 /* ── Board ──────────────────────────────────────────────────────────────── */
-export default function AuditBoard() {
+export default function AuditPage() {
   return (
     <>
       <DocSection id="scorecard" title="At a glance" desc="The current product vs. this system">

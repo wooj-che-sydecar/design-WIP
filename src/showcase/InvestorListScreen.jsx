@@ -11,18 +11,21 @@ const rows = [
   ['Theo Marchetti', 'theo@marchetti.co', 'Theo Marchetti', 'warning', 'Needs to respond', 75000, 0, 75000],
 ];
 
-export default function InvestorListScreen({ onNavigate }) {
+export default function InvestorListScreen({ onNavigate, isMobile, mobileNavOpen, onToggleMobileNav, onCloseMobileNav }) {
   return (
     <div style={{ display: 'flex', height: '100%', background: 'var(--bg-surface)' }}>
-      <Sidebar active="Lead" onNavigate={onNavigate} />
+      <Sidebar active="Lead" onNavigate={onNavigate}
+        isMobile={isMobile} isOpen={mobileNavOpen} onClose={onCloseMobileNav} />
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
         <Topbar
           title="Baker LLC"
           status="Fundraising"
           secondary={<Button variant="secondary" icon="search">Search</Button>}
           primary={<Button variant="primary">Close investment</Button>}
+          isMobile={isMobile}
+          onToggleNav={onToggleMobileNav}
         />
-        <div style={{ padding: '24px 32px', overflow: 'auto', flex: 1 }}>
+        <div style={{ padding: isMobile ? '16px 12px' : '24px 32px', overflow: 'auto', flex: 1 }}>
           <Card style={{ marginBottom: 24 }}>
             <div style={{
               padding: '14px 20px', display: 'flex', alignItems: 'center', gap: 8,
@@ -33,7 +36,7 @@ export default function InvestorListScreen({ onNavigate }) {
               <div style={{ flex: 1 }} />
               <Button variant="secondary" size="sm" icon="calc">Calculations</Button>
             </div>
-            <div className="sd-stat-grid" style={{ gridTemplateColumns: 'repeat(6, 1fr)' }}>
+            <div className="sd-stat-grid" style={{ gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(6, 1fr)' }}>
               {[
                 ['Invited', '$100,000', null],
                 ['Signed', '$200,000', '$1,000,000 to go'],
@@ -51,24 +54,28 @@ export default function InvestorListScreen({ onNavigate }) {
             </div>
           </Card>
 
-          <Tabs items={['Checklist', 'Investment Info', 'Investors', 'Updates', 'Expenses']} value="Investors" onChange={() => {}} />
+          <div style={{ overflowX: 'auto' }}>
+            <Tabs items={['Checklist', 'Investment Info', 'Investors', 'Updates', 'Expenses']} value="Investors" onChange={() => {}} />
+          </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '24px 0 20px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '24px 0 20px', flexWrap: 'wrap' }}>
             <div>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
                 <h2 className="t-h3" style={{ margin: 0 }}>Investors</h2>
                 <span className="t-body-sm fg-muted">3/249 investors on cap table</span>
                 <Icon name="info" size={14} style={{ color: 'var(--fg-muted)' }} />
               </div>
             </div>
             <div style={{ flex: 1 }} />
-            <Button variant="secondary" icon="search">Search</Button>
-            <Button variant="secondary" icon="filter">Filter</Button>
-            <Button variant="secondary">Manage investor links</Button>
-            <Button variant="primary" icon="plus">Add investor</Button>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <Button variant="secondary" icon="search">Search</Button>
+              <Button variant="secondary" icon="filter">Filter</Button>
+              <Button variant="secondary">Manage investor links</Button>
+              <Button variant="primary" icon="plus">Add investor</Button>
+            </div>
           </div>
 
-          <div className="sd-crumbs" style={{ marginBottom: 16 }}>
+          <div className="sd-crumbs" style={{ marginBottom: 16, overflowX: 'auto', whiteSpace: 'nowrap', paddingBottom: 4 }}>
             <span className="crumb is-active">All</span><Icon name="chev" size={14} className="sep" />
             <span className="crumb">Drafts</span><Icon name="chev" size={14} className="sep" />
             <span className="crumb">Needs to respond</span><Icon name="chev" size={14} className="sep" />
@@ -78,8 +85,8 @@ export default function InvestorListScreen({ onNavigate }) {
             <span className="crumb">Closed</span>
           </div>
 
-          <Card>
-            <table className="sd-table">
+          <Card style={{ overflowX: 'auto' }}>
+            <table className="sd-table" style={{ minWidth: isMobile ? 720 : undefined }}>
               <thead>
                 <tr>
                   <th style={{ width: 36 }}><Checkbox /></th>

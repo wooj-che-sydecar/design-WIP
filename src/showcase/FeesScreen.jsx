@@ -11,26 +11,50 @@ const pct = (x) =>
   Number.isFinite(x) && x > 0 ? `${(x * 100).toFixed(2).replace(/\.?0+$/, '')}%` : '0%';
 
 /* ── Header: deal identity + top-level actions ─────────────────────────── */
-function DealHeader() {
+function DealHeader({ isMobile, onToggleNav }) {
   return (
     <div style={{
-      display: 'flex', alignItems: 'flex-start', gap: 16,
-      padding: '18px 32px',
+      display: 'flex', alignItems: 'flex-start', gap: isMobile ? 10 : 16,
+      padding: isMobile ? '12px 16px' : '18px 32px',
       borderBottom: '1px solid var(--border-subtle)',
       background: 'var(--bg-surface)',
+      flexWrap: isMobile ? 'wrap' : 'nowrap',
     }}>
+      {isMobile ? (
+        <button
+          onClick={onToggleNav}
+          aria-label="Open navigation"
+          style={{
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+            width: 36, height: 36,
+            background: 'transparent', border: '1px solid var(--border-subtle)',
+            borderRadius: 'var(--radius-md)', cursor: 'pointer',
+            color: 'var(--fg-default)', padding: 0, flex: '0 0 36px', marginTop: 2,
+          }}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      ) : null}
       <Avatar initials="K" size={44} style={{ borderRadius: 'var(--radius-md)', color: 'var(--fg-default)', flex: '0 0 44px' }} />
-      <div style={{ minWidth: 0, paddingTop: 2 }}>
+      <div style={{ minWidth: 0, paddingTop: 2, flex: isMobile ? 1 : undefined }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span className="t-h1" style={{ fontWeight: 600 }}>Kaycakes</span>
+          <span className={isMobile ? 't-h3' : 't-h1'} style={{ fontWeight: 600 }}>Kaycakes</span>
           <Badge variant="neutral" square>DRAFT</Badge>
         </div>
         <div className="t-body-sm fg-muted" style={{ marginTop: 4 }}>
           Kaycakes Cap Fund a Series of CGF2022 LLC
         </div>
       </div>
-      <div style={{ flex: 1 }} />
-      <div style={{ display: 'flex', gap: 10, paddingTop: 4 }}>
+      {!isMobile ? <div style={{ flex: 1 }} /> : null}
+      <div style={{
+        display: 'flex', gap: 10, paddingTop: 4,
+        flexWrap: 'wrap',
+        width: isMobile ? '100%' : undefined,
+        justifyContent: isMobile ? 'flex-end' : 'flex-start',
+      }}>
         <Button variant="secondary">Preview SPV</Button>
         <Button variant="primary">Request Sydecar Review</Button>
       </div>
@@ -41,21 +65,30 @@ function DealHeader() {
 /* ── Sub-step rail for the Investment Info tab ─────────────────────────── */
 const STEPS = ['Company Info', 'SPV Terms', 'Fees', 'Investor Summary', 'Data Room', 'Syndicate Association'];
 
-function StepperNav({ active }) {
+function StepperNav({ active, isMobile }) {
   const activeIdx = STEPS.indexOf(active);
   return (
-    <nav style={{ flex: '0 0 196px', display: 'flex', flexDirection: 'column', gap: 2, alignSelf: 'flex-start' }}>
+    <nav style={isMobile ? {
+      display: 'flex', flexDirection: 'row', gap: 4,
+      overflowX: 'auto', padding: '4px 0',
+      borderBottom: '1px solid var(--border-subtle)',
+      marginBottom: 20,
+    } : {
+      flex: '0 0 196px', display: 'flex', flexDirection: 'column', gap: 2, alignSelf: 'flex-start',
+    }}>
       {STEPS.map((label, i) => {
         const isActive = i === activeIdx;
         const done = i < activeIdx;
         return (
           <div key={label} aria-current={isActive ? 'step' : undefined} style={{
-            display: 'flex', alignItems: 'center', gap: 12,
-            padding: '9px 8px', borderRadius: 'var(--radius-md)',
+            display: 'flex', alignItems: 'center', gap: isMobile ? 8 : 12,
+            padding: isMobile ? '8px 10px' : '9px 8px',
+            borderRadius: 'var(--radius-md)',
             background: isActive ? 'var(--bg-surface-2)' : 'transparent',
+            whiteSpace: 'nowrap', flex: '0 0 auto',
           }}>
             <span style={{
-              width: 24, height: 24, flex: '0 0 24px', borderRadius: 999,
+              width: 22, height: 22, flex: '0 0 22px', borderRadius: 999,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               font: '600 12px/1 var(--font-body)',
               background: isActive || done ? 'var(--bg-inverse)' : 'transparent',
@@ -325,7 +358,7 @@ function ViewToggle({ value, onChange }) {
   );
 }
 
-export default function FeesScreen({ onNavigate }) {
+export default function FeesScreen({ onNavigate, isMobile, mobileNavOpen, onToggleMobileNav, onCloseMobileNav }) {
   const [tab, setTab] = useState('Investment Info');
   const [feeMode, setFeeMode] = useState('onTop'); // 'onTop' | 'within'
   const [target, setTarget] = useState(1_000_000);
@@ -363,27 +396,41 @@ export default function FeesScreen({ onNavigate }) {
 
   return (
     <div style={{ display: 'flex', height: '100%', background: 'var(--bg-surface)' }}>
-      <Sidebar active="Lead" onNavigate={onNavigate} />
+      <Sidebar active="Lead" onNavigate={onNavigate}
+        isMobile={isMobile} isOpen={mobileNavOpen} onClose={onCloseMobileNav} />
       <div style={{ flex: 1, overflow: 'auto', minWidth: 0 }}>
-        <DealHeader />
-        <div style={{ padding: '0 32px', borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-surface)' }}>
+        <DealHeader isMobile={isMobile} onToggleNav={onToggleMobileNav} />
+        <div style={{
+          padding: isMobile ? '0 16px' : '0 32px',
+          borderBottom: '1px solid var(--border-subtle)',
+          background: 'var(--bg-surface)',
+          overflowX: 'auto',
+        }}>
           <Tabs items={['Checklist', 'Investment Info', 'Updates', 'Expenses']} value={tab} onChange={setTab} />
         </div>
 
         {tab !== 'Investment Info' ? (
-          <div style={{ maxWidth: 1080, margin: '0 auto', padding: '80px 32px', textAlign: 'center' }}>
+          <div style={{
+            maxWidth: 1080, margin: '0 auto',
+            padding: isMobile ? '48px 16px' : '80px 32px', textAlign: 'center',
+          }}>
             <div className="t-h3" style={{ marginBottom: 8 }}>{tab}</div>
             <div className="t-body-sm fg-muted">This section isn't part of the Fees prototype.</div>
           </div>
         ) : (
-          <div style={{ maxWidth: 1080, margin: '0 auto', padding: '32px', display: 'flex', gap: 40 }}>
-            <StepperNav active="Fees" />
+          <div style={{
+            maxWidth: 1080, margin: '0 auto',
+            padding: isMobile ? '20px 16px' : '32px',
+            display: 'flex', gap: isMobile ? 0 : 40,
+            flexDirection: isMobile ? 'column' : 'row',
+          }}>
+            <StepperNav active="Fees" isMobile={isMobile} />
 
-            <div style={{ flex: 1, minWidth: 0, maxWidth: 680 }}>
-              <div style={{ display: 'flex', alignItems: 'center', marginBottom: 28 }}>
+            <div style={{ flex: 1, minWidth: 0, maxWidth: isMobile ? '100%' : 680 }}>
+              <div style={{ display: 'flex', alignItems: 'center', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
                 <h2 className="t-h2" style={{ margin: 0, fontWeight: 600 }}>Fees</h2>
                 <div style={{ flex: 1 }} />
-                <div style={{ display: 'flex', gap: 10 }}>
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                   <Button variant="secondary" onClick={() => onNavigate && onNavigate('CreateSPV')}>Back</Button>
                   <Button variant="primary" onClick={() => onNavigate && onNavigate('Dashboard')}>Save &amp; Continue</Button>
                 </div>
@@ -395,7 +442,7 @@ export default function FeesScreen({ onNavigate }) {
                 <div style={{ marginBottom: 16 }}>
                   <LearnLink>Learn how fee structures work</LearnLink>
                 </div>
-                <div role="radiogroup" aria-label="Fee structure" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+                <div role="radiogroup" aria-label="Fee structure" style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 16 }}>
                   <FeeStructureCard
                     selected={feeMode === 'onTop'}
                     onClick={() => setFeeMode('onTop')}
@@ -452,12 +499,17 @@ export default function FeesScreen({ onNavigate }) {
               <Group
                 title="Will you be charging a management fee?"
                 desc={<>An annual fee charged to investors to cover fund management costs. Expressed as a percentage of committed capital, paid over a defined period. <em>The default rate applies to all investors, but deal leads have the ability to customize the fee for individual investors as needed.</em></>}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, maxWidth: 340 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : '1fr 1fr', gap: 12, maxWidth: 340 }}>
                   <SegmentedOption checked={chargeMgmt === 'yes'} onClick={() => setChargeMgmt('yes')}>Yes</SegmentedOption>
                   <SegmentedOption checked={chargeMgmt === 'no'} onClick={() => setChargeMgmt('no')}>No</SegmentedOption>
                 </div>
                 {chargeMgmt === 'yes' ? (
-                  <div style={{ display: 'grid', gridTemplateColumns: '220px 1fr', rowGap: 20, columnGap: 24, alignItems: 'center', marginTop: 24 }}>
+                  <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: isMobile ? '1fr' : '220px 1fr',
+                    rowGap: 20, columnGap: 24,
+                    alignItems: 'center', marginTop: 24,
+                  }}>
                     <span className="t-body-sm fg-muted">Default annual rate</span>
                     <RateField value={mgmtRate} unit="%" onChange={setMgmtRate} />
                     <span className="t-body-sm fg-muted">Years payable (prepaid)</span>
@@ -511,7 +563,7 @@ export default function FeesScreen({ onNavigate }) {
                     <div className="t-caption fg-subtle" style={{ margin: '10px 0 14px', fontStyle: 'italic' }}>
                       This is an estimate based on your deal's fee structure. Actual costs may vary slightly depending on final deal terms.
                     </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 12 }}>
                       <SegmentedOption checked={acceptRec === 'yes'} onClick={() => setAcceptRec('yes')}>Yes, use this</SegmentedOption>
                       <SegmentedOption checked={acceptRec === 'no'} onClick={useCustomReserve}>No, I'll set my own</SegmentedOption>
                     </div>

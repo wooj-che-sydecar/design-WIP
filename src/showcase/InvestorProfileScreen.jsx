@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button, Card, Checkbox, Input, Select } from '../components/index.jsx';
 import Icon from '../components/Icon.jsx';
 import { Section, SegmentedOption, Sidebar, Topbar } from '../components/Shell.jsx';
+import { useIsMobile } from '../site/useIsMobile.js';
 
 const COUNTRIES = ['United States of America', 'Canada', 'United Kingdom', 'France', 'Germany'];
 const US_STATES = ['California', 'New York', 'Texas', 'Florida', 'Washington', 'Massachusetts'];
@@ -84,8 +85,9 @@ function FileDrop({ accept = 'JPEG, JPG, PDF, PNG (max 15 MB)' }) {
 }
 
 function TwoCol({ children, style }) {
+  const isMobile = useIsMobile();
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, ...style }}>
+    <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: isMobile ? 16 : 24, ...style }}>
       {children}
     </div>
   );
@@ -106,7 +108,7 @@ function AddressBlock({ defaults = {} }) {
   );
 }
 
-export default function InvestorProfileScreen({ onNavigate }) {
+export default function InvestorProfileScreen({ onNavigate, isMobile, mobileNavOpen, onToggleMobileNav, onCloseMobileNav }) {
   const [usEntity, setUsEntity] = useState('yes');
   const [own25, setOwn25] = useState('yes');
   const [mailingSame, setMailingSame] = useState(false);
@@ -114,10 +116,14 @@ export default function InvestorProfileScreen({ onNavigate }) {
 
   return (
     <div style={{ display: 'flex', height: '100%', background: 'var(--bg-surface)' }}>
-      <Sidebar active="Profiles and Teams" onNavigate={onNavigate} />
+      <Sidebar active="Profiles and Teams" onNavigate={onNavigate}
+        isMobile={isMobile} isOpen={mobileNavOpen} onClose={onCloseMobileNav} />
       <div style={{ flex: 1, overflow: 'auto', minWidth: 0 }}>
-        <Topbar title="New profile" />
-        <div style={{ maxWidth: 720, margin: '0 auto', padding: '48px 32px 96px' }}>
+        <Topbar title="New profile" isMobile={isMobile} onToggleNav={onToggleMobileNav} />
+        <div style={{
+          maxWidth: isMobile ? '100%' : 720, margin: '0 auto',
+          padding: isMobile ? '24px 16px 56px' : '48px 32px 96px',
+        }}>
           <div className="t-micro fg-muted" style={{ marginBottom: 12 }}>Step 1 of 3 · Investor profile</div>
           <h1 className="t-display" style={{ margin: '0 0 40px', fontWeight: 600 }}>
             Hi! Let's create an investor profile.
@@ -145,7 +151,7 @@ export default function InvestorProfileScreen({ onNavigate }) {
           <Section title="What is the business entity structure?">
             <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
               <UField label="IS THIS A US ENTITY?">
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, maxWidth: 360 }}>
                   <SegmentedOption checked={usEntity === 'yes'} onClick={() => setUsEntity('yes')}>Yes</SegmentedOption>
                   <SegmentedOption checked={usEntity === 'no'} onClick={() => setUsEntity('no')}>No</SegmentedOption>
                 </div>
@@ -287,7 +293,7 @@ export default function InvestorProfileScreen({ onNavigate }) {
           </Section>
 
           <Section title="Do you directly or indirectly own 25% or more of [Entity name]?">
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, maxWidth: 360 }}>
               <SegmentedOption checked={own25 === 'yes'} onClick={() => setOwn25('yes')}>Yes</SegmentedOption>
               <SegmentedOption checked={own25 === 'no'} onClick={() => setOwn25('no')}>No</SegmentedOption>
             </div>
