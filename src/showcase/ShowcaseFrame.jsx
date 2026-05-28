@@ -20,6 +20,7 @@ const NAV_LABEL_TO_SLUG = {
   InvestorProfile:      'investor-profile',
   CreateSPV:            'create-spv',
   Fees:                 'fees',
+  Calculator:           'calculator',
 };
 
 export default function ShowcaseFrame({ showcaseSlug, subroute, navigate }) {

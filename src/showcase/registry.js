@@ -3,6 +3,7 @@ import InvestorList     from './investor-list/Original.jsx';
 import InvestorProfile  from './investor-profile/Original.jsx';
 import FeesOriginal     from './fees/Original.jsx';
 import CreateSPVWizard  from './create-spv/Wizard.jsx';
+import CalculatorOrig   from './calculator/Original.jsx';
 
 /* ──────────────────────────────────────────────────────────────────────────
    SHOWCASES is the single source of truth for the Showcase rail group.
@@ -50,6 +51,14 @@ export const SHOWCASES = [
     subtitle: 'The SPV creation wizard.',
     iterations: [
       { slug: 'wizard', label: 'Wizard', component: CreateSPVWizard },
+    ],
+  },
+  {
+    slug: 'calculator',
+    title: 'Calculator',
+    subtitle: 'Estimates scratchpad for shaping a close — investors, fees, target.',
+    iterations: [
+      { slug: 'original', label: 'Original', component: CalculatorOrig },
     ],
   },
 ];
