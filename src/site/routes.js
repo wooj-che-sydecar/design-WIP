@@ -27,6 +27,8 @@ import AuditPage     from './pages/resources/AuditPage.jsx';
 import FigmaPage     from './pages/resources/FigmaPage.jsx';
 import ChangelogPage from './pages/resources/ChangelogPage.jsx';
 
+import TypePairingsPage from './pages/sandbox/TypePairingsPage.jsx';
+
 import ShowcaseFrame from '../showcase/ShowcaseFrame.jsx';
 import { SHOWCASES } from '../showcase/registry.js';
 
@@ -50,7 +52,7 @@ export const ROUTES = [
     group: 'Foundations',
     items: [
       { path: '/foundations/color',        title: 'Color',        page: ColorPage,        subtitle: 'Primitives mapped to semantic tokens that re-resolve per theme.' },
-      { path: '/foundations/typography',   title: 'Typography',   page: TypographyPage,   subtitle: 'Roobert for display, Inter for body — one ramp, three density modes.' },
+      { path: '/foundations/typography',   title: 'Typography',   page: TypographyPage,   subtitle: 'GT America across the UI, with a Gestura serif scale alongside — three density modes.' },
       { path: '/foundations/spacing',      title: 'Spacing',      page: SpacingPage,      subtitle: '4-based scale used everywhere layout decisions get made.' },
       { path: '/foundations/radii',        title: 'Radii',        page: RadiiPage,        subtitle: 'Corner radius scale and stroke weights.' },
       { path: '/foundations/elevation',    title: 'Elevation',    page: ElevationPage,    subtitle: 'The only depth source — five steps of shadow.' },
@@ -87,6 +89,12 @@ export const ROUTES = [
       { path: '/resources/audit',     title: 'Audit',         page: AuditPage,     subtitle: 'Where the current product stands today, and how each piece maps onto this system.' },
       { path: '/resources/figma',     title: 'Figma export',  page: FigmaPage,     subtitle: 'How the code’s primitive tokens become Figma variables.' },
       { path: '/resources/changelog', title: 'Changelog',     page: ChangelogPage, subtitle: 'Versioned record of breaking and non-breaking changes.' },
+    ],
+  },
+  {
+    group: 'Sandbox',
+    items: [
+      { path: '/sandbox/type-pairings', title: 'Type pairings', page: TypePairingsPage, subtitle: 'A scratch surface for trying font pairings live — scoped, never global.' },
     ],
   },
   {

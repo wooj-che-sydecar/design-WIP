@@ -49,7 +49,7 @@ export default function EmptyStateScreen({ onNavigate, isMobile, mobileNavOpen, 
               ) : null}
 
               <div className="t-micro" style={{ color: 'var(--brand-accent)', marginBottom: 16, letterSpacing: '.08em', position: 'relative' }}>WELCOME, BAKER</div>
-              <h1 className="t-display-lg" style={{
+              <h1 className="t-g-display-lg" style={{
                 margin: '0 0 16px', maxWidth: 640, color: '#fff', fontWeight: 600,
                 fontSize: isMobile ? 28 : undefined,
                 lineHeight: isMobile ? 1.15 : undefined,
@@ -79,7 +79,7 @@ export default function EmptyStateScreen({ onNavigate, isMobile, mobileNavOpen, 
 
             {/* Get set up */}
             <div style={{ marginBottom: isMobile ? 32 : 40 }}>
-              <h2 className="t-h2" style={{ margin: '0 0 16px' }}>Get set up</h2>
+              <h2 className="t-g-h2" style={{ margin: '0 0 16px' }}>Get set up</h2>
               <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: 16 }}>
                 {[
                   { step: '01', title: 'Complete your profile', desc: 'Add legal name, citizenship, and banking country. Used for KYC and on deal documents.', cta: 'Add profile details', done: true, screen: 'InvestorProfile' },

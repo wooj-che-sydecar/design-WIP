@@ -125,7 +125,7 @@ export default function InvestorProfileScreen({ onNavigate, isMobile, mobileNavO
           padding: isMobile ? '24px 16px 56px' : '48px 32px 96px',
         }}>
           <div className="t-micro fg-muted" style={{ marginBottom: 12 }}>Step 1 of 3 · Investor profile</div>
-          <h1 className="t-display" style={{ margin: '0 0 40px', fontWeight: 600 }}>
+          <h1 className="t-g-display" style={{ margin: '0 0 40px', fontWeight: 600 }}>
             Hi! Let's create an investor profile.
           </h1>
 

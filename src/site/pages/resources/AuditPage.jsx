@@ -52,7 +52,7 @@ const TYPE_NEW = [
   't-display-lg → t-micro (11 steps); the class owns its weight',
   'Compact / Balanced / Editorial density modes from one scale',
   'Color stays a separate concern (fg-* tokens), never baked into a size class',
-  'Roobert for display, Inter for body — two families, clearly scoped',
+  'GT America for display and body, with a parallel Gestura serif scale (.t-g-*) for exploration',
 ];
 
 const SPACE_OLD = [

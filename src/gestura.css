@@ -1,0 +1,44 @@
+/* This file was created in whole or in part by Generative AI */
+/* Gestura — serif display/headline/text optical sizes. Exploration fonts; wired as primitive tokens in tokens.css. */
+
+@font-face { font-family:"Gestura Display"; src:url("/fonts/gestura/GesturaDisplay-Black.woff2") format("woff2"); font-weight:900; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Display"; src:url("/fonts/gestura/GesturaDisplay-BlackItalic.woff2") format("woff2"); font-weight:900; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Display"; src:url("/fonts/gestura/GesturaDisplay-Bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Display"; src:url("/fonts/gestura/GesturaDisplay-BoldItalic.woff2") format("woff2"); font-weight:700; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Display"; src:url("/fonts/gestura/GesturaDisplay-Extralight.woff2") format("woff2"); font-weight:200; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Display"; src:url("/fonts/gestura/GesturaDisplay-ExtralightItalic.woff2") format("woff2"); font-weight:200; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Display"; src:url("/fonts/gestura/GesturaDisplay-Light.woff2") format("woff2"); font-weight:300; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Display"; src:url("/fonts/gestura/GesturaDisplay-LightItalic.woff2") format("woff2"); font-weight:300; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Display"; src:url("/fonts/gestura/GesturaDisplay-Regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Display"; src:url("/fonts/gestura/GesturaDisplay-RegularItalic.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Display"; src:url("/fonts/gestura/GesturaDisplay-Semibold.woff2") format("woff2"); font-weight:600; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Display"; src:url("/fonts/gestura/GesturaDisplay-SemiboldItalic.woff2") format("woff2"); font-weight:600; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Display"; src:url("/fonts/gestura/GesturaDisplay-Thin.woff2") format("woff2"); font-weight:100; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Display"; src:url("/fonts/gestura/GesturaDisplay-ThinItalic.woff2") format("woff2"); font-weight:100; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Headline"; src:url("/fonts/gestura/GesturaHeadline-Black.woff2") format("woff2"); font-weight:900; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Headline"; src:url("/fonts/gestura/GesturaHeadline-BlackItalic.woff2") format("woff2"); font-weight:900; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Headline"; src:url("/fonts/gestura/GesturaHeadline-Bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Headline"; src:url("/fonts/gestura/GesturaHeadline-BoldItalic.woff2") format("woff2"); font-weight:700; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Headline"; src:url("/fonts/gestura/GesturaHeadline-Extralight.woff2") format("woff2"); font-weight:200; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Headline"; src:url("/fonts/gestura/GesturaHeadline-ExtralightItalic.woff2") format("woff2"); font-weight:200; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Headline"; src:url("/fonts/gestura/GesturaHeadline-Light.woff2") format("woff2"); font-weight:300; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Headline"; src:url("/fonts/gestura/GesturaHeadline-LightItalic.woff2") format("woff2"); font-weight:300; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Headline"; src:url("/fonts/gestura/GesturaHeadline-Regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Headline"; src:url("/fonts/gestura/GesturaHeadline-RegularItalic.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Headline"; src:url("/fonts/gestura/GesturaHeadline-Semibold.woff2") format("woff2"); font-weight:600; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Headline"; src:url("/fonts/gestura/GesturaHeadline-SemiboldItalic.woff2") format("woff2"); font-weight:600; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Headline"; src:url("/fonts/gestura/GesturaHeadline-Thin.woff2") format("woff2"); font-weight:100; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Headline"; src:url("/fonts/gestura/GesturaHeadline-ThinItalic.woff2") format("woff2"); font-weight:100; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Text"; src:url("/fonts/gestura/GesturaText-Black.woff2") format("woff2"); font-weight:900; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Text"; src:url("/fonts/gestura/GesturaText-BlackItalic.woff2") format("woff2"); font-weight:900; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Text"; src:url("/fonts/gestura/GesturaText-Bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Text"; src:url("/fonts/gestura/GesturaText-Extralight.woff2") format("woff2"); font-weight:200; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Text"; src:url("/fonts/gestura/GesturaText-ExtralightItalic.woff2") format("woff2"); font-weight:200; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Text"; src:url("/fonts/gestura/GesturaText-Light.woff2") format("woff2"); font-weight:300; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Text"; src:url("/fonts/gestura/GesturaText-LightItalic.woff2") format("woff2"); font-weight:300; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Text"; src:url("/fonts/gestura/GesturaText-Regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Text"; src:url("/fonts/gestura/GesturaText-RegularItalic.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Text"; src:url("/fonts/gestura/GesturaText-Semibold.woff2") format("woff2"); font-weight:600; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Text"; src:url("/fonts/gestura/GesturaText-SemiboldItalic.woff2") format("woff2"); font-weight:600; font-style:italic; font-display:swap; }
+@font-face { font-family:"Gestura Text"; src:url("/fonts/gestura/GesturaText-Thin.woff2") format("woff2"); font-weight:100; font-style:normal; font-display:swap; }
+@font-face { font-family:"Gestura Text"; src:url("/fonts/gestura/GesturaText-ThinItalic.woff2") format("woff2"); font-weight:100; font-style:italic; font-display:swap; }
