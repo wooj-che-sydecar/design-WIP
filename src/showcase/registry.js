@@ -4,6 +4,9 @@ import InvestorProfile  from './investor-profile/Original.jsx';
 import FeesOriginal     from './fees/Original.jsx';
 import CreateSPVWizard  from './create-spv/Wizard.jsx';
 import CalculatorOrig   from './calculator/Original.jsx';
+import CalculatorStatement from './calculator/Statement.jsx';
+import CalculatorResult    from './calculator/Result.jsx';
+import CalculatorFlow      from './calculator/Flow.jsx';
 
 /* ──────────────────────────────────────────────────────────────────────────
    SHOWCASES is the single source of truth for the Showcase rail group.
@@ -56,9 +59,12 @@ export const SHOWCASES = [
   {
     slug: 'calculator',
     title: 'Calculator',
-    subtitle: 'Estimates scratchpad for shaping a close — investors, fees, target.',
+    subtitle: 'Estimates scratchpad — Original baseline + 3 strategies (A Statement · B Result panel · C Single flow) that fold in close-shaping feedback: merged fee column, total-first rows, a deal-type-aware reserve recommendation, and on-canvas deal toggles.',
     iterations: [
-      { slug: 'original', label: 'Original', component: CalculatorOrig },
+      { slug: 'original',  label: 'Original',        component: CalculatorOrig },
+      { slug: 'statement', label: 'A · Statement',   component: CalculatorStatement },
+      { slug: 'result',    label: 'B · Result panel', component: CalculatorResult },
+      { slug: 'flow',      label: 'C · Single flow',  component: CalculatorFlow },
     ],
   },
 ];
