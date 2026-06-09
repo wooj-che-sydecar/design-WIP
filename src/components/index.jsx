@@ -60,6 +60,23 @@ export function Radio({ label, ...rest }) {
   return <label className="sd-radio"><input type="radio" {...rest} /><span>{label}</span></label>;
 }
 
+export function Switch({ checked, onChange, label, disabled, ...rest }) {
+  return (
+    <label className={`sd-switch${disabled ? ' is-disabled' : ''}`}>
+      <input
+        type="checkbox"
+        role="switch"
+        checked={checked}
+        disabled={disabled}
+        onChange={(e) => onChange && onChange(e.target.checked)}
+        {...rest}
+      />
+      <span className="sd-switch-track"><span className="sd-switch-thumb" /></span>
+      {label ? <span className="sd-switch-label">{label}</span> : null}
+    </label>
+  );
+}
+
 export function RadioCard({ title, description, selected, onClick }) {
   return (
     <div className={`sd-radio-card${selected ? ' is-selected' : ''}`} onClick={onClick}>
