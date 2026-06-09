@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Avatar, Badge, Button, Card, Icon, Tabs } from '../../components/index.jsx';
 import { Sidebar, SegmentedOption } from '../../components/Shell.jsx';
+import HoldbackModal from './HoldbackModal.jsx';
+import { DEFAULT_HOLDBACK_ITEMS, sumIncluded, includedSummary } from './holdback.js';
 
 const SYDECAR_FEE = 12_500;
 const BLUE_SKY = 2_000;
@@ -206,52 +208,6 @@ function ExampleBreakdown({ direction, rows, note, total, totalLabel, company })
   );
 }
 
-/* ── Holdback line item (always-included fee, value or editable input) ─── */
-function ReserveLine({ label, value, onChange, editable }) {
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', borderTop: '1px solid var(--border-subtle)' }}>
-      <label className="sd-check" style={{ cursor: 'default' }} title="Always included">
-        <input type="checkbox" defaultChecked disabled />
-      </label>
-      <span className="t-body-sm" style={{ color: 'var(--fg-default)' }}>{label}</span>
-      <span className="t-caption fg-subtle">Always included</span>
-      <div style={{ flex: 1 }} />
-      {editable ? (
-        <MoneyInput value={value} onChange={onChange} style={{ maxWidth: 130 }} />
-      ) : (
-        <span className="t-body-sm" style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 500 }}>{fmt(value)}</span>
-      )}
-    </div>
-  );
-}
-
-function AdditionalExpenses({ value, onChange }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div style={{ borderTop: '1px solid var(--border-subtle)' }}>
-      <button
-        onClick={() => setOpen((o) => !o)}
-        style={{
-          width: '100%', display: 'flex', alignItems: 'center', gap: 8,
-          padding: '14px 16px', background: 'transparent', border: 0, cursor: 'pointer',
-          color: 'var(--fg-default)', font: '500 var(--t-body-sm)/1 var(--font-body)',
-        }}>
-        <span>Additional deal expenses (optional)</span>
-        <div style={{ flex: 1 }} />
-        <Icon name="chevD" size={16} style={{ color: 'var(--fg-muted)', transform: open ? 'rotate(180deg)' : 'none', transition: 'transform .15s' }} />
-      </button>
-      {open ? (
-        <div style={{ padding: '0 16px 16px' }}>
-          <div className="t-caption fg-muted" style={{ marginBottom: 6 }}>
-            Estimated additional expenses (legal, filing, etc.)
-          </div>
-          <MoneyInput value={value} onChange={onChange} style={{ maxWidth: 200 }} />
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
 /* ── Inputs ────────────────────────────────────────────────────────────── */
 // Underline money field. The input is uncontrolled while focused so React
 // never overwrites the DOM value mid-keystroke — that's what was yanking the
@@ -365,23 +321,33 @@ export default function FeesScreen({ onNavigate, isMobile, mobileNavOpen, onTogg
   const [chargeMgmt, setChargeMgmt] = useState('yes');
   const [mgmtRate, setMgmtRate] = useState(2);
   const [mgmtYears, setMgmtYears] = useState(1);
-  const [buffer, setBuffer] = useState(1_000);
-  const [additional, setAdditional] = useState(0);
-  const [acceptRec, setAcceptRec] = useState('yes');
-  const [customReserve, setCustomReserve] = useState(15_500);
+  // reserveTotal is the persisted value (the only thing that "saves"). holdbackDraft
+  // holds the calculator's per-line selections — page-scoped scratch, restored when
+  // the modal reopens this session, but never persisted beyond the total.
+  const [reserveTotal, setReserveTotal] = useState(sumIncluded(DEFAULT_HOLDBACK_ITEMS));
+  const [holdbackDraft, setHoldbackDraft] = useState(DEFAULT_HOLDBACK_ITEMS);
+  const [modalOpen, setModalOpen] = useState(false);
   const [view, setView] = useState('deal');
   const [commitment, setCommitment] = useState(50_000);
 
   // Live economics — fee structure decides whether fees ride on top of the
   // raise or come out of it. Mgmt fee uses the literal rate (2% × 1yr = $20k).
   const mgmtFee = chargeMgmt === 'yes' ? Math.round(target * (mgmtRate / 100) * mgmtYears) : 0;
-  const recommendedReserve = SYDECAR_FEE + buffer + BLUE_SKY + additional;
-  const reserve = acceptRec === 'yes' ? recommendedReserve : customReserve;
+  // Recommended reserve = what the calculator currently itemizes; covered compares
+  // the persisted total against it so a hand-typed shortfall still trips the warning.
+  const recommendedReserve = sumIncluded(holdbackDraft);
+  const reserve = reserveTotal;
   const fees = mgmtFee + reserve;
   const totalInvestorWire = feeMode === 'within' ? target : target + fees;
   const companyReceives = feeMode === 'within' ? target - fees : target;
   const remaining = Math.max(0, reserve - SYDECAR_FEE - BLUE_SKY);
   const covered = reserve >= recommendedReserve;
+  // "Covers …" summary — short names of the included items, capped so the line
+  // stays tidy as optional expenses are added.
+  const includedShorts = includedSummary(holdbackDraft);
+  const coversText = includedShorts.length
+    ? `Covers ${includedShorts.slice(0, 3).join(', ')}${includedShorts.length > 3 ? `, +${includedShorts.length - 3} more` : ''}`
+    : 'No fees itemized — enter an amount or open the calculator';
 
   // Investor View — a single investor's pro-rata share of the deal-level math.
   const share = target > 0 ? commitment / target : 0;
@@ -390,9 +356,13 @@ export default function FeesScreen({ onNavigate, isMobile, mobileNavOpen, onTogg
   const invWire = feeMode === 'within' ? commitment : commitment + invMgmt + invReserve;
   const invNet = feeMode === 'within' ? commitment - invMgmt - invReserve : commitment;
 
-  // When the lead opts out of the recommendation, seed the custom field from
-  // the current recommended total rather than a stale constant.
-  const useCustomReserve = () => { setCustomReserve(recommendedReserve); setAcceptRec('no'); };
+  // Apply lifts the calculator's draft back to the page: persist the total, keep
+  // the line selections in page state so reopening restores them this session.
+  const onApply = (draft) => {
+    setHoldbackDraft(draft);
+    setReserveTotal(sumIncluded(draft));
+    setModalOpen(false);
+  };
 
   return (
     <div style={{ display: 'flex', height: '100%', background: 'var(--bg-surface)' }}>
@@ -520,7 +490,7 @@ export default function FeesScreen({ onNavigate, isMobile, mobileNavOpen, onTogg
 
               <Group
                 title="Expense Reserve"
-                desc={<>A percentage withheld from investor wires at close to cover legal, admin, and other deal costs. Any unused amount is returned to investors at distribution. <LearnLink>Learn more</LearnLink></>}>
+                desc={<>A reserve withheld from investor wires at close to cover legal, admin, and other deal costs. Any unused amount is returned to investors at distribution. <LearnLink>Learn more</LearnLink></>}>
                 <div style={{
                   display: 'flex', alignItems: 'flex-start', gap: 8, padding: '10px 14px',
                   borderRadius: 'var(--radius-md)', marginBottom: 16,
@@ -531,50 +501,59 @@ export default function FeesScreen({ onNavigate, isMobile, mobileNavOpen, onTogg
                   <span className="t-body-sm" style={{ color: 'inherit' }}>
                     {covered
                       ? 'Holdback covers the estimated fees. Any unused reserve is returned to investors after distribution.'
-                      : 'Holdback may not cover the estimated fees. Consider increasing the reserve.'}
+                      : `Holdback may not cover the estimated fees (${fmt(recommendedReserve)}). Consider increasing the reserve.`}
                   </span>
                 </div>
 
                 <Card style={{ padding: 0 }}>
                   <div style={{ padding: '14px 16px 4px' }}>
-                    <div className="t-body-md" style={{ fontWeight: 600 }}>Holdback Coverage</div>
+                    <div className="t-body-md" style={{ fontWeight: 600 }}>Reserve amount</div>
                     <div className="t-caption fg-muted" style={{ marginTop: 2 }}>
-                      These fees are always included in your holdback.
+                      Enter an amount, or use the calculator to itemize your holdback coverage.
                     </div>
                   </div>
 
-                  <ReserveLine label="Est. Sydecar Fee" value={SYDECAR_FEE} />
-                  <ReserveLine label="Buffer (legal / admin)" value={buffer} onChange={setBuffer} editable />
-                  <ReserveLine label="Blue Sky Fee" value={BLUE_SKY} />
-                  <AdditionalExpenses value={additional} onChange={setAdditional} />
+                  <div style={{
+                    display: 'flex', alignItems: 'flex-end', gap: 16, flexWrap: 'wrap',
+                    padding: '12px 16px 16px',
+                  }}>
+                    <div style={{ flex: '1 1 200px', minWidth: 0, maxWidth: 260 }}>
+                      <MoneyInput value={reserveTotal} onChange={setReserveTotal} />
+                    </div>
+                    <Button variant="secondary" icon="calc" onClick={() => setModalOpen(true)}>
+                      Calculate holdback coverage
+                    </Button>
+                  </div>
 
-                  <div style={{ borderTop: '1px solid var(--border-subtle)', padding: 16 }}>
-                    <div style={{ display: 'flex', alignItems: 'baseline' }}>
-                      <div>
-                        <div className="t-body-md" style={{ fontWeight: 600 }}>Accept recommendation?</div>
-                        <div className="t-caption fg-muted" style={{ marginTop: 2 }}>Calculated from fees selected above</div>
-                      </div>
-                      <div style={{ flex: 1 }} />
-                      <div style={{ textAlign: 'right' }}>
-                        <div className="t-body-md" style={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{fmt(recommendedReserve)}</div>
-                        <div className="t-caption fg-muted">{pct(recommendedReserve / target)} of raise</div>
-                      </div>
-                    </div>
-                    <div className="t-caption fg-subtle" style={{ margin: '10px 0 14px', fontStyle: 'italic' }}>
-                      This is an estimate based on your deal's fee structure. Actual costs may vary slightly depending on final deal terms.
-                    </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 12 }}>
-                      <SegmentedOption checked={acceptRec === 'yes'} onClick={() => setAcceptRec('yes')}>Yes, use this</SegmentedOption>
-                      <SegmentedOption checked={acceptRec === 'no'} onClick={useCustomReserve}>No, I'll set my own</SegmentedOption>
-                    </div>
-                    {acceptRec === 'no' ? (
-                      <div style={{ marginTop: 16, maxWidth: 240 }}>
-                        <div className="t-body-sm fg-muted" style={{ marginBottom: 6 }}>Custom reserve amount</div>
-                        <MoneyInput value={customReserve} onChange={setCustomReserve} />
-                      </div>
-                    ) : null}
+                  <div style={{
+                    display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap',
+                    padding: '12px 16px', borderTop: '1px solid var(--border-subtle)',
+                    background: 'var(--bg-surface-2)',
+                  }}>
+                    <span className="t-caption fg-muted" style={{ flex: '1 1 200px', minWidth: 0 }}>
+                      {coversText}
+                    </span>
+                    {reserveTotal !== recommendedReserve ? (
+                      <span className="t-caption" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                        <span className="fg-subtle">Recommended {fmt(recommendedReserve)}</span>
+                        <button
+                          onClick={() => setReserveTotal(recommendedReserve)}
+                          style={{
+                            border: 0, background: 'transparent', cursor: 'pointer', padding: 0,
+                            color: 'var(--fg-default)', font: '500 var(--t-caption)/1 var(--font-body)',
+                            textDecoration: 'underline', textUnderlineOffset: 3,
+                          }}>
+                          Use
+                        </button>
+                      </span>
+                    ) : (
+                      <span className="t-caption fg-subtle">{pct(reserveTotal / target)} of raise</span>
+                    )}
                   </div>
                 </Card>
+                <div className="t-caption fg-subtle" style={{ marginTop: 10, fontStyle: 'italic' }}>
+                  Estimate based on your deal's fee structure — actual costs may vary with final terms.
+                </div>
               </Group>
 
               {/* ── Deal Economics ─────────────────────────────────────── */}
@@ -627,6 +606,16 @@ export default function FeesScreen({ onNavigate, isMobile, mobileNavOpen, onTogg
           </div>
         )}
       </div>
+
+      {modalOpen ? (
+        <HoldbackModal
+          items={holdbackDraft}
+          target={target}
+          onApply={onApply}
+          onClose={() => setModalOpen(false)}
+          isMobile={isMobile}
+        />
+      ) : null}
     </div>
   );
 }
