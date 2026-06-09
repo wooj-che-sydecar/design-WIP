@@ -1,4 +1,9 @@
 {
+  "$metadata": {
+    "tokenSetOrder": [
+      "primitives"
+    ]
+  },
   "primitives": {
     "color": {
       "grey": {
@@ -307,6 +312,24 @@
         "900": {
           "value": "#032520",
           "type": "color"
+        },
+        "950": {
+          "value": "#021A16",
+          "type": "color"
+        },
+        "975": {
+          "value": "#01110E",
+          "type": "color"
+        }
+      },
+      "base": {
+        "white": {
+          "value": "#FFFFFF",
+          "type": "color"
+        },
+        "black": {
+          "value": "#000000",
+          "type": "color"
         }
       }
     },
@@ -394,17 +417,152 @@
         "type": "borderRadius"
       }
     },
+    "shadow": {
+      "elev-1": {
+        "value": [
+          {
+            "x": "0",
+            "y": "1",
+            "blur": "2",
+            "spread": "0",
+            "color": "rgba(3, 37, 32, 0.06)",
+            "type": "dropShadow"
+          },
+          {
+            "x": "0",
+            "y": "1",
+            "blur": "1",
+            "spread": "0",
+            "color": "rgba(3, 37, 32, 0.04)",
+            "type": "dropShadow"
+          }
+        ],
+        "type": "boxShadow"
+      },
+      "elev-2": {
+        "value": [
+          {
+            "x": "0",
+            "y": "2",
+            "blur": "4",
+            "spread": "0",
+            "color": "rgba(3, 37, 32, 0.06)",
+            "type": "dropShadow"
+          },
+          {
+            "x": "0",
+            "y": "4",
+            "blur": "12",
+            "spread": "0",
+            "color": "rgba(3, 37, 32, 0.06)",
+            "type": "dropShadow"
+          }
+        ],
+        "type": "boxShadow"
+      },
+      "elev-3": {
+        "value": [
+          {
+            "x": "0",
+            "y": "4",
+            "blur": "12",
+            "spread": "0",
+            "color": "rgba(3, 37, 32, 0.08)",
+            "type": "dropShadow"
+          },
+          {
+            "x": "0",
+            "y": "12",
+            "blur": "28",
+            "spread": "0",
+            "color": "rgba(3, 37, 32, 0.10)",
+            "type": "dropShadow"
+          }
+        ],
+        "type": "boxShadow"
+      },
+      "elev-4": {
+        "value": [
+          {
+            "x": "0",
+            "y": "12",
+            "blur": "28",
+            "spread": "0",
+            "color": "rgba(3, 37, 32, 0.12)",
+            "type": "dropShadow"
+          },
+          {
+            "x": "0",
+            "y": "24",
+            "blur": "56",
+            "spread": "0",
+            "color": "rgba(3, 37, 32, 0.16)",
+            "type": "dropShadow"
+          }
+        ],
+        "type": "boxShadow"
+      },
+      "stroke-subtle": {
+        "value": {
+          "x": "0",
+          "y": "0",
+          "blur": "0",
+          "spread": "1",
+          "color": "rgba(3, 37, 32, 0.06)",
+          "type": "innerShadow"
+        },
+        "type": "boxShadow"
+      },
+      "stroke-default": {
+        "value": {
+          "x": "0",
+          "y": "0",
+          "blur": "0",
+          "spread": "1",
+          "color": "rgba(3, 37, 32, 0.10)",
+          "type": "innerShadow"
+        },
+        "type": "boxShadow"
+      },
+      "stroke-strong": {
+        "value": {
+          "x": "0",
+          "y": "0",
+          "blur": "0",
+          "spread": "1",
+          "color": "rgba(3, 37, 32, 0.18)",
+          "type": "innerShadow"
+        },
+        "type": "boxShadow"
+      }
+    },
     "fontFamily": {
+      "gt-america": {
+        "value": "GT America",
+        "type": "fontFamilies"
+      },
+      "gestura-display": {
+        "value": "Gestura Display",
+        "type": "fontFamilies"
+      },
+      "gestura-headline": {
+        "value": "Gestura Headline",
+        "type": "fontFamilies"
+      },
+      "gestura-text": {
+        "value": "Gestura Text",
+        "type": "fontFamilies"
+      },
       "display": {
-        "value": "\"Roobert\", \"Inter Tight\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "value": "GT America",
         "type": "fontFamilies"
       },
       "body": {
-        "value": "\"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "value": "GT America",
         "type": "fontFamilies"
       },
       "mono": {
-        "value": "ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace",
+        "value": "GT America Mono",
         "type": "fontFamilies"
       }
     },
@@ -418,31 +576,43 @@
         "type": "fontSizes"
       },
       "h1": {
-        "value": "32",
+        "value": "36",
         "type": "fontSizes"
       },
       "h2": {
-        "value": "24",
+        "value": "30",
         "type": "fontSizes"
       },
       "h3": {
-        "value": "20",
+        "value": "24",
         "type": "fontSizes"
       },
       "h4": {
+        "value": "20",
+        "type": "fontSizes"
+      },
+      "h5": {
+        "value": "18",
+        "type": "fontSizes"
+      },
+      "h6": {
         "value": "16",
         "type": "fontSizes"
       },
       "body-lg": {
-        "value": "16",
+        "value": "18",
         "type": "fontSizes"
       },
       "body": {
-        "value": "14",
+        "value": "16",
         "type": "fontSizes"
       },
       "body-sm": {
-        "value": "13",
+        "value": "14",
+        "type": "fontSizes"
+      },
+      "body-xs": {
+        "value": "12",
         "type": "fontSizes"
       },
       "caption": {
@@ -456,7 +626,7 @@
     },
     "lineHeight": {
       "display-lg": {
-        "value": "105%",
+        "value": "107.14%",
         "type": "lineHeights"
       },
       "display": {
@@ -464,23 +634,31 @@
         "type": "lineHeights"
       },
       "h1": {
-        "value": "115%",
+        "value": "133.33%",
         "type": "lineHeights"
       },
       "h2": {
-        "value": "120%",
+        "value": "133.33%",
         "type": "lineHeights"
       },
       "h3": {
-        "value": "125%",
+        "value": "133.33%",
         "type": "lineHeights"
       },
       "h4": {
-        "value": "130%",
+        "value": "140%",
+        "type": "lineHeights"
+      },
+      "h5": {
+        "value": "133.33%",
+        "type": "lineHeights"
+      },
+      "h6": {
+        "value": "125%",
         "type": "lineHeights"
       },
       "body-lg": {
-        "value": "150%",
+        "value": "155.56%",
         "type": "lineHeights"
       },
       "body": {
@@ -488,7 +666,11 @@
         "type": "lineHeights"
       },
       "body-sm": {
-        "value": "145%",
+        "value": "157.14%",
+        "type": "lineHeights"
+      },
+      "body-xs": {
+        "value": "166.67%",
         "type": "lineHeights"
       },
       "caption": {
@@ -510,19 +692,43 @@
         "type": "letterSpacing"
       },
       "h1": {
-        "value": "-1.5%",
+        "value": "-3%",
         "type": "letterSpacing"
       },
       "h2": {
-        "value": "-1%",
+        "value": "-3%",
         "type": "letterSpacing"
       },
       "h3": {
-        "value": "-0.5%",
+        "value": "-3%",
         "type": "letterSpacing"
       },
       "h4": {
-        "value": "0%",
+        "value": "-3%",
+        "type": "letterSpacing"
+      },
+      "h5": {
+        "value": "-2%",
+        "type": "letterSpacing"
+      },
+      "h6": {
+        "value": "-2%",
+        "type": "letterSpacing"
+      },
+      "body-lg": {
+        "value": "-1%",
+        "type": "letterSpacing"
+      },
+      "body": {
+        "value": "-1%",
+        "type": "letterSpacing"
+      },
+      "body-sm": {
+        "value": "-1%",
+        "type": "letterSpacing"
+      },
+      "body-xs": {
+        "value": "-1%",
         "type": "letterSpacing"
       }
     }

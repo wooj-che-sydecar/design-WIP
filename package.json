@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "smoke:ds": "node scripts/ds-smoke.mjs",
-    "tokens:figma": "node scripts/tokens-to-figma.mjs"
+    "tokens:figma": "node scripts/tokens-to-figma.mjs --shadows",
+    "shots:foundations": "node scripts/foundations-shots.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

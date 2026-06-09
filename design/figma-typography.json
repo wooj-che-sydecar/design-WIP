@@ -1,0 +1,453 @@
+{
+  "$metadata": {
+    "tokenSetOrder": [
+      "typescale"
+    ]
+  },
+  "typescale": {
+    "fontFamily": {
+      "gt-america": {
+        "value": "GT America",
+        "type": "fontFamilies"
+      },
+      "gestura-display": {
+        "value": "Gestura Display",
+        "type": "fontFamilies"
+      },
+      "gestura-headline": {
+        "value": "Gestura Headline",
+        "type": "fontFamilies"
+      },
+      "gestura-text": {
+        "value": "Gestura Text",
+        "type": "fontFamilies"
+      },
+      "mono": {
+        "value": "GT America Mono",
+        "type": "fontFamilies"
+      }
+    },
+    "fontWeight": {
+      "regular": {
+        "value": "400",
+        "type": "fontWeights"
+      },
+      "medium": {
+        "value": "500",
+        "type": "fontWeights"
+      },
+      "bold": {
+        "value": "700",
+        "type": "fontWeights"
+      }
+    },
+    "fontSize": {
+      "display-lg": {
+        "value": "56",
+        "type": "fontSizes"
+      },
+      "display": {
+        "value": "40",
+        "type": "fontSizes"
+      },
+      "h1": {
+        "value": "36",
+        "type": "fontSizes"
+      },
+      "h2": {
+        "value": "30",
+        "type": "fontSizes"
+      },
+      "h3": {
+        "value": "24",
+        "type": "fontSizes"
+      },
+      "h4": {
+        "value": "20",
+        "type": "fontSizes"
+      },
+      "h5": {
+        "value": "18",
+        "type": "fontSizes"
+      },
+      "h6": {
+        "value": "16",
+        "type": "fontSizes"
+      },
+      "body-lg": {
+        "value": "18",
+        "type": "fontSizes"
+      },
+      "body": {
+        "value": "16",
+        "type": "fontSizes"
+      },
+      "body-sm": {
+        "value": "14",
+        "type": "fontSizes"
+      },
+      "body-xs": {
+        "value": "12",
+        "type": "fontSizes"
+      },
+      "caption": {
+        "value": "12",
+        "type": "fontSizes"
+      },
+      "micro": {
+        "value": "11",
+        "type": "fontSizes"
+      }
+    },
+    "lineHeight": {
+      "display-lg": {
+        "value": "107.14%",
+        "type": "lineHeights"
+      },
+      "display": {
+        "value": "110%",
+        "type": "lineHeights"
+      },
+      "h1": {
+        "value": "133.33%",
+        "type": "lineHeights"
+      },
+      "h2": {
+        "value": "133.33%",
+        "type": "lineHeights"
+      },
+      "h3": {
+        "value": "133.33%",
+        "type": "lineHeights"
+      },
+      "h4": {
+        "value": "140%",
+        "type": "lineHeights"
+      },
+      "h5": {
+        "value": "133.33%",
+        "type": "lineHeights"
+      },
+      "h6": {
+        "value": "125%",
+        "type": "lineHeights"
+      },
+      "body-lg": {
+        "value": "155.56%",
+        "type": "lineHeights"
+      },
+      "body": {
+        "value": "150%",
+        "type": "lineHeights"
+      },
+      "body-sm": {
+        "value": "157.14%",
+        "type": "lineHeights"
+      },
+      "body-xs": {
+        "value": "166.67%",
+        "type": "lineHeights"
+      },
+      "caption": {
+        "value": "140%",
+        "type": "lineHeights"
+      },
+      "micro": {
+        "value": "130%",
+        "type": "lineHeights"
+      }
+    },
+    "letterSpacing": {
+      "display-lg": {
+        "value": "-2%",
+        "type": "letterSpacing"
+      },
+      "display": {
+        "value": "-2%",
+        "type": "letterSpacing"
+      },
+      "h1": {
+        "value": "-3%",
+        "type": "letterSpacing"
+      },
+      "h2": {
+        "value": "-3%",
+        "type": "letterSpacing"
+      },
+      "h3": {
+        "value": "-3%",
+        "type": "letterSpacing"
+      },
+      "h4": {
+        "value": "-3%",
+        "type": "letterSpacing"
+      },
+      "h5": {
+        "value": "-2%",
+        "type": "letterSpacing"
+      },
+      "h6": {
+        "value": "-2%",
+        "type": "letterSpacing"
+      },
+      "body-lg": {
+        "value": "-1%",
+        "type": "letterSpacing"
+      },
+      "body": {
+        "value": "-1%",
+        "type": "letterSpacing"
+      },
+      "body-sm": {
+        "value": "-1%",
+        "type": "letterSpacing"
+      },
+      "body-xs": {
+        "value": "-1%",
+        "type": "letterSpacing"
+      }
+    },
+    "gt-america": {
+      "display-lg": {
+        "value": {
+          "fontFamily": "{fontFamily.gt-america}",
+          "fontWeight": "{fontWeight.medium}",
+          "fontSize": "{fontSize.display-lg}",
+          "lineHeight": "{lineHeight.display-lg}",
+          "letterSpacing": "{letterSpacing.display-lg}"
+        },
+        "type": "typography"
+      },
+      "display": {
+        "value": {
+          "fontFamily": "{fontFamily.gt-america}",
+          "fontWeight": "{fontWeight.medium}",
+          "fontSize": "{fontSize.display}",
+          "lineHeight": "{lineHeight.display}",
+          "letterSpacing": "{letterSpacing.display}"
+        },
+        "type": "typography"
+      },
+      "h1": {
+        "value": {
+          "fontFamily": "{fontFamily.gt-america}",
+          "fontWeight": "{fontWeight.medium}",
+          "fontSize": "{fontSize.h1}",
+          "lineHeight": "{lineHeight.h1}",
+          "letterSpacing": "{letterSpacing.h1}"
+        },
+        "type": "typography"
+      },
+      "h2": {
+        "value": {
+          "fontFamily": "{fontFamily.gt-america}",
+          "fontWeight": "{fontWeight.medium}",
+          "fontSize": "{fontSize.h2}",
+          "lineHeight": "{lineHeight.h2}",
+          "letterSpacing": "{letterSpacing.h2}"
+        },
+        "type": "typography"
+      },
+      "h3": {
+        "value": {
+          "fontFamily": "{fontFamily.gt-america}",
+          "fontWeight": "{fontWeight.medium}",
+          "fontSize": "{fontSize.h3}",
+          "lineHeight": "{lineHeight.h3}",
+          "letterSpacing": "{letterSpacing.h3}"
+        },
+        "type": "typography"
+      },
+      "h4": {
+        "value": {
+          "fontFamily": "{fontFamily.gt-america}",
+          "fontWeight": "{fontWeight.medium}",
+          "fontSize": "{fontSize.h4}",
+          "lineHeight": "{lineHeight.h4}",
+          "letterSpacing": "{letterSpacing.h4}"
+        },
+        "type": "typography"
+      },
+      "h5": {
+        "value": {
+          "fontFamily": "{fontFamily.gt-america}",
+          "fontWeight": "{fontWeight.medium}",
+          "fontSize": "{fontSize.h5}",
+          "lineHeight": "{lineHeight.h5}",
+          "letterSpacing": "{letterSpacing.h5}"
+        },
+        "type": "typography"
+      },
+      "h6": {
+        "value": {
+          "fontFamily": "{fontFamily.gt-america}",
+          "fontWeight": "{fontWeight.medium}",
+          "fontSize": "{fontSize.h6}",
+          "lineHeight": "{lineHeight.h6}",
+          "letterSpacing": "{letterSpacing.h6}"
+        },
+        "type": "typography"
+      },
+      "body-lg": {
+        "value": {
+          "fontFamily": "{fontFamily.gt-america}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.body-lg}",
+          "lineHeight": "{lineHeight.body-lg}",
+          "letterSpacing": "{letterSpacing.body-lg}"
+        },
+        "type": "typography"
+      },
+      "body": {
+        "value": {
+          "fontFamily": "{fontFamily.gt-america}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.body}",
+          "lineHeight": "{lineHeight.body}",
+          "letterSpacing": "{letterSpacing.body}"
+        },
+        "type": "typography"
+      },
+      "body-sm": {
+        "value": {
+          "fontFamily": "{fontFamily.gt-america}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.body-sm}",
+          "lineHeight": "{lineHeight.body-sm}",
+          "letterSpacing": "{letterSpacing.body-sm}"
+        },
+        "type": "typography"
+      },
+      "body-xs": {
+        "value": {
+          "fontFamily": "{fontFamily.gt-america}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.body-xs}",
+          "lineHeight": "{lineHeight.body-xs}",
+          "letterSpacing": "{letterSpacing.body-xs}"
+        },
+        "type": "typography"
+      },
+      "caption": {
+        "value": {
+          "fontFamily": "{fontFamily.gt-america}",
+          "fontWeight": "{fontWeight.medium}",
+          "fontSize": "{fontSize.caption}",
+          "lineHeight": "{lineHeight.caption}"
+        },
+        "type": "typography"
+      },
+      "micro": {
+        "value": {
+          "fontFamily": "{fontFamily.gt-america}",
+          "fontWeight": "{fontWeight.medium}",
+          "fontSize": "{fontSize.micro}",
+          "lineHeight": "{lineHeight.micro}"
+        },
+        "type": "typography"
+      }
+    },
+    "gestura": {
+      "display-lg": {
+        "value": {
+          "fontFamily": "{fontFamily.gestura-display}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.display-lg}",
+          "lineHeight": "{lineHeight.display-lg}",
+          "letterSpacing": "{letterSpacing.display-lg}"
+        },
+        "type": "typography"
+      },
+      "display": {
+        "value": {
+          "fontFamily": "{fontFamily.gestura-display}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.display}",
+          "lineHeight": "{lineHeight.display}",
+          "letterSpacing": "{letterSpacing.display}"
+        },
+        "type": "typography"
+      },
+      "h1": {
+        "value": {
+          "fontFamily": "{fontFamily.gestura-headline}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.h1}",
+          "lineHeight": "{lineHeight.h1}",
+          "letterSpacing": "{letterSpacing.h1}"
+        },
+        "type": "typography"
+      },
+      "h2": {
+        "value": {
+          "fontFamily": "{fontFamily.gestura-headline}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.h2}",
+          "lineHeight": "{lineHeight.h2}",
+          "letterSpacing": "{letterSpacing.h2}"
+        },
+        "type": "typography"
+      },
+      "h3": {
+        "value": {
+          "fontFamily": "{fontFamily.gestura-headline}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.h3}",
+          "lineHeight": "{lineHeight.h3}",
+          "letterSpacing": "{letterSpacing.h3}"
+        },
+        "type": "typography"
+      },
+      "h4": {
+        "value": {
+          "fontFamily": "{fontFamily.gestura-headline}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.h4}",
+          "lineHeight": "{lineHeight.h4}",
+          "letterSpacing": "{letterSpacing.h4}"
+        },
+        "type": "typography"
+      },
+      "h5": {
+        "value": {
+          "fontFamily": "{fontFamily.gestura-headline}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.h5}",
+          "lineHeight": "{lineHeight.h5}",
+          "letterSpacing": "{letterSpacing.h5}"
+        },
+        "type": "typography"
+      },
+      "h6": {
+        "value": {
+          "fontFamily": "{fontFamily.gestura-headline}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.h6}",
+          "lineHeight": "{lineHeight.h6}",
+          "letterSpacing": "{letterSpacing.h6}"
+        },
+        "type": "typography"
+      },
+      "body-lg": {
+        "value": {
+          "fontFamily": "{fontFamily.gestura-text}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.body-lg}",
+          "lineHeight": "{lineHeight.body-lg}",
+          "letterSpacing": "{letterSpacing.body-lg}"
+        },
+        "type": "typography"
+      },
+      "body": {
+        "value": {
+          "fontFamily": "{fontFamily.gestura-text}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.body}",
+          "lineHeight": "{lineHeight.body}",
+          "letterSpacing": "{letterSpacing.body}"
+        },
+        "type": "typography"
+      }
+    }
+  }
+}
